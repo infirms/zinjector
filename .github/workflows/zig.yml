@@ -78,15 +78,37 @@ jobs:
       actions: read
       contents: write
     steps:
-      - name: Create GitHub release
+      - name: Publish missing release assets
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           ARTIFACT_ID: ${{ needs.build.outputs.artifact_id }}
           ARCHIVE: ${{ github.event.repository.name }}-${{ inputs.version }}-windows-x64.zip
         run: |
+          release_exists=false
+          if assets=$(gh release view "$TAG" --json assets --jq '.assets[].name'); then
+            release_exists=true
+            if grep -Fxq -- "$ARCHIVE" <<< "$assets"; then
+              if grep -Fxq SHA256SUMS <<< "$assets"; then
+                echo "Release $TAG already contains both files."
+                exit 0
+              fi
+              # Hash the published ZIP, not a potentially different rebuild.
+              gh release download "$TAG" --pattern "$ARCHIVE"
+              sha256sum -- "$ARCHIVE" > SHA256SUMS
+              gh release upload "$TAG" SHA256SUMS
+              exit 0
+            fi
+            if grep -Fxq SHA256SUMS <<< "$assets"; then
+              echo '::error::Release has checksums but no matching ZIP. Check the existing files before publishing.'
+              exit 1
+            fi
+          fi
+
           gh api "repos/$GH_REPO/actions/artifacts/$ARTIFACT_ID/zip" > "$ARCHIVE"
           sha256sum -- "$ARCHIVE" > SHA256SUMS
-
-          # GitHub uses --target only when creating a new tag.
-          gh release create "$TAG" --target "$GITHUB_SHA" --generate-notes -- "$ARCHIVE" SHA256SUMS
+          if [[ "$release_exists" == true ]]; then
+            gh release upload "$TAG" -- "$ARCHIVE" SHA256SUMS
+          else
+            gh release create "$TAG" --target "$GITHUB_SHA" --generate-notes -- "$ARCHIVE" SHA256SUMS
+          fi
