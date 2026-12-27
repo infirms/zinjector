@@ -597,7 +597,7 @@ const PS_ATTRIBUTE_CLIENT_ID: std.os.windows.PS.ATTRIBUTE.Type = @fromBackingInt
     std.os.windows.PS.ATTRIBUTE.Type.construct(.ClientId, true, false, false),
 ));
 
-pub fn SpawnThread2(
+pub fn CreateApcThread(
     process_handle: std.os.windows.HANDLE,
     is_wow64: bool,
     apc_routine: *const PS_APC_ROUTINE,

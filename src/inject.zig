@@ -191,7 +191,7 @@ pub fn injectDll(
     if (is_wow64 and @intFromPtr(remote_view) > std.math.maxInt(u32)) return .INVALID_ADDRESS;
 
     var spawn_status: NTSTATUS = .SUCCESS;
-    const status = nt.SpawnThread2(
+    const status = nt.CreateApcThread(
         process_handle,
         is_wow64,
         @ptrCast(@alignCast(apc_routine)),
