@@ -42,6 +42,14 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: ${{ github.event_name == 'workflow_dispatch' && '0' || '1' }}
+ 
+      - name: Build from the existing tag if present
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          if git show-ref --verify --quiet "refs/tags/$TAG"; then
+            git checkout --detach "refs/tags/$TAG"
+          fi
 
       - uses: mlugg/setup-zig@d1434d08867e3ee9daa34448df10607b98908d29 # v2.2.1
         with:
@@ -80,6 +88,5 @@ jobs:
           gh api "repos/$GH_REPO/actions/artifacts/$ARTIFACT_ID/zip" > "$ARCHIVE"
           sha256sum -- "$ARCHIVE" > SHA256SUMS
 
-          # Refuse to reuse a tag, even if it points to the same commit.
-          gh api "repos/$GH_REPO/git/refs" -f ref="refs/tags/$TAG" -f sha="$GITHUB_SHA"
-          gh release create "$TAG" --verify-tag --generate-notes -- "$ARCHIVE" SHA256SUMS
+          # GitHub uses --target only when creating a new tag.
+          gh release create "$TAG" --target "$GITHUB_SHA" --generate-notes -- "$ARCHIVE" SHA256SUMS
