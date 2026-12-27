@@ -1,15 +1,15 @@
 const std = @import("std");
 const nt = @import("nt.zig");
 
-const windows = std.os.windows;
-const NTSTATUS = windows.NTSTATUS;
+const win = std.os.windows;
+const NTSTATUS = win.NTSTATUS;
 
 pub const Target = union(enum) {
     process_name: []const u8,
-    pid: windows.DWORD,
+    pid: win.DWORD,
 };
 
-const PROCESS_ACCESS: windows.ACCESS_MASK = .{
+const PROCESS_ACCESS: win.ACCESS_MASK = .{
     .SPECIFIC = .{ .PROCESS = .{
         .CREATE_THREAD = true,
         .VM_OPERATION = true,
@@ -19,7 +19,7 @@ const PROCESS_ACCESS: windows.ACCESS_MASK = .{
     } },
 };
 
-const SECTION_ACCESS: windows.ACCESS_MASK = .{
+const SECTION_ACCESS: win.ACCESS_MASK = .{
     .SPECIFIC = .{ .SECTION = .{
         .MAP_READ = true,
         .MAP_WRITE = true,
@@ -27,7 +27,7 @@ const SECTION_ACCESS: windows.ACCESS_MASK = .{
 };
 
 const INITIAL_PROCESS_BUFFER_SIZE: usize = 256 * 1024;
-const RTL_DISPATCH_APC_ORDINAL: windows.USHORT = 8;
+const RTL_DISPATCH_APC_ORDINAL: win.USHORT = 8;
 const LOAD_LIBRARY_W_HASH: u32 = std.hash.Fnv1a_32.hash("LoadLibraryW");
 
 pub fn injectDll(
@@ -35,18 +35,18 @@ pub fn injectDll(
     dll_path: []const u8,
     target: Target,
 ) NTSTATUS {
-    var pid: windows.DWORD = undefined;
+    var pid: win.DWORD = undefined;
     switch (resolveProcessId(allocator, target, &pid)) {
         .SUCCESS => {},
         else => |status| return status,
     }
 
-    var process_handle: windows.HANDLE = undefined;
-    var client_id = windows.CLIENT_ID{
+    var process_handle: win.HANDLE = undefined;
+    var client_id = win.CLIENT_ID{
         .UniqueProcess = @ptrFromInt(pid),
         .UniqueThread = null,
     };
-    const object_attributes: windows.OBJECT.ATTRIBUTES = .{
+    const object_attributes: win.OBJECT.ATTRIBUTES = .{
         .ObjectName = null,
         .Attributes = .{ .CASE_INSENSITIVE = false },
     };
@@ -54,17 +54,17 @@ pub fn injectDll(
         .SUCCESS => {},
         else => |status| return status,
     }
-    defer switch (windows.ntdll.NtClose(process_handle)) {
+    defer switch (win.ntdll.NtClose(process_handle)) {
         .SUCCESS => {},
         else => {},
     };
 
-    var wow64_peb: windows.ULONG_PTR = 0;
-    switch (windows.ntdll.NtQueryInformationProcess(
+    var wow64_peb: win.ULONG_PTR = 0;
+    switch (win.ntdll.NtQueryInformationProcess(
         process_handle,
         .Wow64Information,
         @ptrCast(&wow64_peb),
-        @sizeOf(windows.ULONG_PTR),
+        @sizeOf(win.ULONG_PTR),
         null,
     )) {
         .SUCCESS => {},
@@ -84,7 +84,7 @@ pub fn injectDll(
     }
     const kernel32 = kernel32_base orelse return .DLL_NOT_FOUND;
 
-    var load_library_w: ?windows.PVOID = null;
+    var load_library_w: ?win.PVOID = null;
     switch (nt.GetExport(kernel32, LOAD_LIBRARY_W_HASH, &load_library_w, null)) {
         .SUCCESS => {},
         else => |status| return status,
@@ -102,7 +102,7 @@ pub fn injectDll(
     }
     const ntdll = ntdll_base orelse return .DLL_NOT_FOUND;
 
-    var rtl_dispatch_apc: ?windows.PVOID = null;
+    var rtl_dispatch_apc: ?win.PVOID = null;
     switch (nt.GetExportOrdinal(ntdll, RTL_DISPATCH_APC_ORDINAL, &rtl_dispatch_apc)) {
         .SUCCESS => {},
         else => |status| return status,
@@ -116,11 +116,11 @@ pub fn injectDll(
     defer allocator.free(wide_path);
 
     const path_bytes = std.mem.sliceAsBytes(wide_path);
-    const string_size = path_bytes.len + @sizeOf(windows.WCHAR);
-    var section_size: windows.LARGE_INTEGER = @intCast(string_size);
+    const string_size = path_bytes.len + @sizeOf(win.WCHAR);
+    var section_size: win.LARGE_INTEGER = @intCast(string_size);
 
-    var section_handle: windows.HANDLE = undefined;
-    switch (windows.ntdll.NtCreateSection(
+    var section_handle: win.HANDLE = undefined;
+    switch (win.ntdll.NtCreateSection(
         &section_handle,
         SECTION_ACCESS,
         null,
@@ -132,16 +132,16 @@ pub fn injectDll(
         .SUCCESS => {},
         else => |status| return status,
     }
-    defer switch (windows.ntdll.NtClose(section_handle)) {
+    defer switch (win.ntdll.NtClose(section_handle)) {
         .SUCCESS => {},
         else => {},
     };
 
-    var local_base: ?windows.PVOID = null;
-    var local_view_size: windows.SIZE_T = 0;
-    switch (windows.ntdll.NtMapViewOfSection(
+    var local_base: ?win.PVOID = null;
+    var local_view_size: win.SIZE_T = 0;
+    switch (win.ntdll.NtMapViewOfSection(
         section_handle,
-        windows.current_process,
+        win.current_process,
         @ptrCast(&local_base),
         null,
         0,
@@ -155,7 +155,7 @@ pub fn injectDll(
         else => |status| return status,
     }
     const local_view = local_base orelse return .NO_MEMORY;
-    defer switch (windows.ntdll.NtUnmapViewOfSection(windows.current_process, local_view)) {
+    defer switch (win.ntdll.NtUnmapViewOfSection(win.current_process, local_view)) {
         .SUCCESS => {},
         else => {},
     };
@@ -165,9 +165,9 @@ pub fn injectDll(
     @memset(local_bytes[0..string_size], 0);
     @memcpy(local_bytes[0..path_bytes.len], path_bytes);
 
-    var remote_base: ?windows.PVOID = null;
-    var remote_view_size: windows.SIZE_T = 0;
-    switch (windows.ntdll.NtMapViewOfSection(
+    var remote_base: ?win.PVOID = null;
+    var remote_view_size: win.SIZE_T = 0;
+    switch (win.ntdll.NtMapViewOfSection(
         section_handle,
         process_handle,
         @ptrCast(&remote_base),
@@ -183,7 +183,7 @@ pub fn injectDll(
         else => |status| return status,
     }
     const remote_view = remote_base orelse return .NO_MEMORY;
-    defer switch (windows.ntdll.NtUnmapViewOfSection(process_handle, remote_view)) {
+    defer switch (win.ntdll.NtUnmapViewOfSection(process_handle, remote_view)) {
         .SUCCESS => {},
         else => {},
     };
@@ -209,7 +209,7 @@ pub fn injectDll(
 fn resolveProcessId(
     allocator: std.mem.Allocator,
     target: Target,
-    out_pid: *windows.DWORD,
+    out_pid: *win.DWORD,
 ) NTSTATUS {
     switch (target) {
         .pid => |pid| {
@@ -231,7 +231,7 @@ fn resolveProcessId(
 fn findProcessByName(
     allocator: std.mem.Allocator,
     target_name: []const u16,
-    out_pid: *windows.DWORD,
+    out_pid: *win.DWORD,
 ) NTSTATUS {
     var buffer_size: usize = INITIAL_PROCESS_BUFFER_SIZE;
     while (true) {
@@ -242,9 +242,9 @@ fn findProcessByName(
         ) catch return .INSUFFICIENT_RESOURCES;
         defer allocator.free(buffer);
 
-        const information_length = std.math.cast(windows.ULONG, buffer.len) orelse return .BUFFER_TOO_SMALL;
-        var return_length: windows.ULONG = 0;
-        switch (windows.ntdll.NtQuerySystemInformation(
+        const information_length = std.math.cast(win.ULONG, buffer.len) orelse return .BUFFER_TOO_SMALL;
+        var return_length: win.ULONG = 0;
+        switch (win.ntdll.NtQuerySystemInformation(
             .Process,
             @ptrCast(buffer.ptr),
             information_length,
@@ -261,7 +261,7 @@ fn findProcessByName(
         var offset: usize = 0;
         while (offset + @offsetOf(nt.SYSTEM_PROCESS_INFORMATION, "Threads") <= buffer.len) {
             const info: *const nt.SYSTEM_PROCESS_INFORMATION = @ptrCast(@alignCast(buffer.ptr + offset));
-            if (!info.ImageName.isEmpty() and windows.eqlIgnoreCaseWtf16(info.ImageName.slice(), target_name)) {
+            if (!info.ImageName.isEmpty() and win.eqlIgnoreCaseWtf16(info.ImageName.slice(), target_name)) {
                 const pid_value = @intFromPtr(info.UniqueProcessId);
                 if (pid_value != 0) {
                     out_pid.* = @truncate(pid_value);

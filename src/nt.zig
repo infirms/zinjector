@@ -1,149 +1,150 @@
 const std = @import("std");
+const win = std.os.windows;
 
 pub const _IMAGE_DOS_HEADER = extern struct {
-    e_magic: std.os.windows.USHORT,
-    e_cblp: std.os.windows.USHORT,
-    e_cp: std.os.windows.USHORT,
-    e_crlc: std.os.windows.USHORT,
-    e_cparhdr: std.os.windows.USHORT,
-    e_minalloc: std.os.windows.USHORT,
-    e_maxalloc: std.os.windows.USHORT,
-    e_ss: std.os.windows.USHORT,
-    e_sp: std.os.windows.USHORT,
-    e_csum: std.os.windows.USHORT,
-    e_ip: std.os.windows.USHORT,
-    e_cs: std.os.windows.USHORT,
-    e_lfarlc: std.os.windows.USHORT,
-    e_ovno: std.os.windows.USHORT,
-    e_res: [4]std.os.windows.USHORT,
-    e_oemid: std.os.windows.USHORT,
-    e_oeminfo: std.os.windows.USHORT,
-    e_res2: [10]std.os.windows.USHORT,
-    e_lfanew: std.os.windows.LONG,
+    e_magic: win.USHORT,
+    e_cblp: win.USHORT,
+    e_cp: win.USHORT,
+    e_crlc: win.USHORT,
+    e_cparhdr: win.USHORT,
+    e_minalloc: win.USHORT,
+    e_maxalloc: win.USHORT,
+    e_ss: win.USHORT,
+    e_sp: win.USHORT,
+    e_csum: win.USHORT,
+    e_ip: win.USHORT,
+    e_cs: win.USHORT,
+    e_lfarlc: win.USHORT,
+    e_ovno: win.USHORT,
+    e_res: [4]win.USHORT,
+    e_oemid: win.USHORT,
+    e_oeminfo: win.USHORT,
+    e_res2: [10]win.USHORT,
+    e_lfanew: win.LONG,
 };
 
 pub const _IMAGE_DATA_DIRECTORY = extern struct {
-    VirtualAddress: std.os.windows.ULONG,
-    Size: std.os.windows.ULONG,
+    VirtualAddress: win.ULONG,
+    Size: win.ULONG,
 };
 
 pub const _IMAGE_EXPORT_DIRECTORY = extern struct {
-    Characteristics: std.os.windows.ULONG,
-    TimeDateStamp: std.os.windows.ULONG,
-    MajorVersion: std.os.windows.USHORT,
-    MinorVersion: std.os.windows.USHORT,
-    Name: std.os.windows.ULONG,
-    Base: std.os.windows.ULONG,
-    NumberOfFunctions: std.os.windows.ULONG,
-    NumberOfNames: std.os.windows.ULONG,
-    AddressOfFunctions: std.os.windows.ULONG,
-    AddressOfNames: std.os.windows.ULONG,
-    AddressOfNameOrdinals: std.os.windows.ULONG,
+    Characteristics: win.ULONG,
+    TimeDateStamp: win.ULONG,
+    MajorVersion: win.USHORT,
+    MinorVersion: win.USHORT,
+    Name: win.ULONG,
+    Base: win.ULONG,
+    NumberOfFunctions: win.ULONG,
+    NumberOfNames: win.ULONG,
+    AddressOfFunctions: win.ULONG,
+    AddressOfNames: win.ULONG,
+    AddressOfNameOrdinals: win.ULONG,
 };
 
 pub const _IMAGE_FILE_HEADER = extern struct {
-    Machine: std.os.windows.USHORT,
-    NumberOfSections: std.os.windows.USHORT,
-    TimeDateStamp: std.os.windows.ULONG,
-    PointerToSymbolTable: std.os.windows.ULONG,
-    NumberOfSymbols: std.os.windows.ULONG,
-    SizeOfOptionalHeader: std.os.windows.USHORT,
-    Characteristics: std.os.windows.USHORT,
+    Machine: win.USHORT,
+    NumberOfSections: win.USHORT,
+    TimeDateStamp: win.ULONG,
+    PointerToSymbolTable: win.ULONG,
+    NumberOfSymbols: win.ULONG,
+    SizeOfOptionalHeader: win.USHORT,
+    Characteristics: win.USHORT,
 };
 
 pub const _IMAGE_OPTIONAL_HEADER = extern struct {
-    Magic: std.os.windows.USHORT,
-    MajorLinkerVersion: std.os.windows.UCHAR,
-    MinorLinkerVersion: std.os.windows.UCHAR,
-    SizeOfCode: std.os.windows.ULONG,
-    SizeOfInitializedData: std.os.windows.ULONG,
-    SizeOfUninitializedData: std.os.windows.ULONG,
-    AddressOfEntryPoint: std.os.windows.ULONG,
-    BaseOfCode: std.os.windows.ULONG,
-    BaseOfData: std.os.windows.ULONG,
-    ImageBase: std.os.windows.ULONG,
-    SectionAlignment: std.os.windows.ULONG,
-    FileAlignment: std.os.windows.ULONG,
-    MajorOperatingSystemVersion: std.os.windows.USHORT,
-    MinorOperatingSystemVersion: std.os.windows.USHORT,
-    MajorImageVersion: std.os.windows.USHORT,
-    MinorImageVersion: std.os.windows.USHORT,
-    MajorSubsystemVersion: std.os.windows.USHORT,
-    MinorSubsystemVersion: std.os.windows.USHORT,
-    Win32VersionValue: std.os.windows.ULONG,
-    SizeOfImage: std.os.windows.ULONG,
-    SizeOfHeaders: std.os.windows.ULONG,
-    CheckSum: std.os.windows.ULONG,
-    Subsystem: std.os.windows.USHORT,
-    DllCharacteristics: std.os.windows.USHORT,
-    SizeOfStackReserve: std.os.windows.ULONG,
-    SizeOfStackCommit: std.os.windows.ULONG,
-    SizeOfHeapReserve: std.os.windows.ULONG,
-    SizeOfHeapCommit: std.os.windows.ULONG,
-    LoaderFlags: std.os.windows.ULONG,
-    NumberOfRvaAndSizes: std.os.windows.ULONG,
+    Magic: win.USHORT,
+    MajorLinkerVersion: win.UCHAR,
+    MinorLinkerVersion: win.UCHAR,
+    SizeOfCode: win.ULONG,
+    SizeOfInitializedData: win.ULONG,
+    SizeOfUninitializedData: win.ULONG,
+    AddressOfEntryPoint: win.ULONG,
+    BaseOfCode: win.ULONG,
+    BaseOfData: win.ULONG,
+    ImageBase: win.ULONG,
+    SectionAlignment: win.ULONG,
+    FileAlignment: win.ULONG,
+    MajorOperatingSystemVersion: win.USHORT,
+    MinorOperatingSystemVersion: win.USHORT,
+    MajorImageVersion: win.USHORT,
+    MinorImageVersion: win.USHORT,
+    MajorSubsystemVersion: win.USHORT,
+    MinorSubsystemVersion: win.USHORT,
+    Win32VersionValue: win.ULONG,
+    SizeOfImage: win.ULONG,
+    SizeOfHeaders: win.ULONG,
+    CheckSum: win.ULONG,
+    Subsystem: win.USHORT,
+    DllCharacteristics: win.USHORT,
+    SizeOfStackReserve: win.ULONG,
+    SizeOfStackCommit: win.ULONG,
+    SizeOfHeapReserve: win.ULONG,
+    SizeOfHeapCommit: win.ULONG,
+    LoaderFlags: win.ULONG,
+    NumberOfRvaAndSizes: win.ULONG,
     DataDirectory: [16]_IMAGE_DATA_DIRECTORY,
 };
 
 pub const _IMAGE_OPTIONAL_HEADER64 = extern struct {
-    Magic: std.os.windows.USHORT,
-    MajorLinkerVersion: std.os.windows.UCHAR,
-    MinorLinkerVersion: std.os.windows.UCHAR,
-    SizeOfCode: std.os.windows.ULONG,
-    SizeOfInitializedData: std.os.windows.ULONG,
-    SizeOfUninitializedData: std.os.windows.ULONG,
-    AddressOfEntryPoint: std.os.windows.ULONG,
-    BaseOfCode: std.os.windows.ULONG,
-    ImageBase: std.os.windows.ULONGLONG,
-    SectionAlignment: std.os.windows.ULONG,
-    FileAlignment: std.os.windows.ULONG,
-    MajorOperatingSystemVersion: std.os.windows.USHORT,
-    MinorOperatingSystemVersion: std.os.windows.USHORT,
-    MajorImageVersion: std.os.windows.USHORT,
-    MinorImageVersion: std.os.windows.USHORT,
-    MajorSubsystemVersion: std.os.windows.USHORT,
-    MinorSubsystemVersion: std.os.windows.USHORT,
-    Win32VersionValue: std.os.windows.ULONG,
-    SizeOfImage: std.os.windows.ULONG,
-    SizeOfHeaders: std.os.windows.ULONG,
-    CheckSum: std.os.windows.ULONG,
-    Subsystem: std.os.windows.USHORT,
-    DllCharacteristics: std.os.windows.USHORT,
-    SizeOfStackReserve: std.os.windows.ULONGLONG,
-    SizeOfStackCommit: std.os.windows.ULONGLONG,
-    SizeOfHeapReserve: std.os.windows.ULONGLONG,
-    SizeOfHeapCommit: std.os.windows.ULONGLONG,
-    LoaderFlags: std.os.windows.ULONG,
-    NumberOfRvaAndSizes: std.os.windows.ULONG,
+    Magic: win.USHORT,
+    MajorLinkerVersion: win.UCHAR,
+    MinorLinkerVersion: win.UCHAR,
+    SizeOfCode: win.ULONG,
+    SizeOfInitializedData: win.ULONG,
+    SizeOfUninitializedData: win.ULONG,
+    AddressOfEntryPoint: win.ULONG,
+    BaseOfCode: win.ULONG,
+    ImageBase: win.ULONGLONG,
+    SectionAlignment: win.ULONG,
+    FileAlignment: win.ULONG,
+    MajorOperatingSystemVersion: win.USHORT,
+    MinorOperatingSystemVersion: win.USHORT,
+    MajorImageVersion: win.USHORT,
+    MinorImageVersion: win.USHORT,
+    MajorSubsystemVersion: win.USHORT,
+    MinorSubsystemVersion: win.USHORT,
+    Win32VersionValue: win.ULONG,
+    SizeOfImage: win.ULONG,
+    SizeOfHeaders: win.ULONG,
+    CheckSum: win.ULONG,
+    Subsystem: win.USHORT,
+    DllCharacteristics: win.USHORT,
+    SizeOfStackReserve: win.ULONGLONG,
+    SizeOfStackCommit: win.ULONGLONG,
+    SizeOfHeapReserve: win.ULONGLONG,
+    SizeOfHeapCommit: win.ULONGLONG,
+    LoaderFlags: win.ULONG,
+    NumberOfRvaAndSizes: win.ULONG,
     DataDirectory: [16]_IMAGE_DATA_DIRECTORY,
 };
 
 pub const _IMAGE_NT_HEADERS64 = extern struct {
-    Signature: std.os.windows.ULONG,
+    Signature: win.ULONG,
     FileHeader: _IMAGE_FILE_HEADER,
     OptionalHeader: _IMAGE_OPTIONAL_HEADER64,
 };
 
 pub const _IMAGE_NT_HEADERS = extern struct {
-    Signature: std.os.windows.ULONG,
+    Signature: win.ULONG,
     FileHeader: _IMAGE_FILE_HEADER,
     OptionalHeader: _IMAGE_OPTIONAL_HEADER,
 };
 
 pub const SECTION_IMAGE_INFORMATION = extern struct {
-    TransferAddress: ?std.os.windows.PVOID,
-    ZeroBits: std.os.windows.ULONG,
-    MaximumStackSize: std.os.windows.SIZE_T,
-    CommittedStackSize: std.os.windows.SIZE_T,
-    SubSystemType: std.os.windows.ULONG,
-    SubSystemMinorVersion: std.os.windows.USHORT,
-    SubSystemMajorVersion: std.os.windows.USHORT,
-    MajorOperatingSystemVersion: std.os.windows.USHORT,
-    MinorOperatingSystemVersion: std.os.windows.USHORT,
-    ImageCharacteristics: std.os.windows.USHORT,
-    DllCharacteristics: std.os.windows.USHORT,
-    Machine: std.os.windows.USHORT,
-    ImageContainsCode: std.os.windows.BOOLEAN,
+    TransferAddress: ?win.PVOID,
+    ZeroBits: win.ULONG,
+    MaximumStackSize: win.SIZE_T,
+    CommittedStackSize: win.SIZE_T,
+    SubSystemType: win.ULONG,
+    SubSystemMinorVersion: win.USHORT,
+    SubSystemMajorVersion: win.USHORT,
+    MajorOperatingSystemVersion: win.USHORT,
+    MinorOperatingSystemVersion: win.USHORT,
+    ImageCharacteristics: win.USHORT,
+    DllCharacteristics: win.USHORT,
+    Machine: win.USHORT,
+    ImageContainsCode: win.BOOLEAN,
     ImageFlags: packed struct(u8) {
         ComPlusNativeReady: bool = false,
         ComPlusILOnly: bool = false,
@@ -153,9 +154,9 @@ pub const SECTION_IMAGE_INFORMATION = extern struct {
         ComPlusPrefer32bit: bool = false,
         Reserved: u2 = 0,
     },
-    LoaderFlags: std.os.windows.ULONG,
-    ImageFileSize: std.os.windows.ULONG,
-    CheckSum: std.os.windows.ULONG,
+    LoaderFlags: win.ULONG,
+    ImageFileSize: win.ULONG,
+    CheckSum: win.ULONG,
 };
 
 pub const SECTION_INFORMATION_CLASS = enum(c_int) {
@@ -238,127 +239,127 @@ pub const KWAIT_REASON = enum(c_int) {
 };
 
 pub const SYSTEM_THREAD_INFORMATION = extern struct {
-    KernelTime: std.os.windows.LARGE_INTEGER,
-    UserTime: std.os.windows.LARGE_INTEGER,
-    CreateTime: std.os.windows.LARGE_INTEGER,
-    WaitTime: std.os.windows.ULONG,
-    StartAddress: std.os.windows.PVOID,
-    ClientId: std.os.windows.CLIENT_ID,
-    Priority: std.os.windows.KPRIORITY,
-    BasePriority: std.os.windows.KPRIORITY,
-    ContextSwitches: std.os.windows.ULONG,
+    KernelTime: win.LARGE_INTEGER,
+    UserTime: win.LARGE_INTEGER,
+    CreateTime: win.LARGE_INTEGER,
+    WaitTime: win.ULONG,
+    StartAddress: win.PVOID,
+    ClientId: win.CLIENT_ID,
+    Priority: win.KPRIORITY,
+    BasePriority: win.KPRIORITY,
+    ContextSwitches: win.ULONG,
     ThreadState: KTHREAD_STATE,
     WaitReason: KWAIT_REASON,
 };
 
 pub const SYSTEM_PROCESS_INFORMATION = extern struct {
-    NextEntryOffset: std.os.windows.ULONG,
-    NumberOfThreads: std.os.windows.ULONG,
-    WorkingSetPrivateSize: std.os.windows.ULONGLONG,
-    HardFaultCount: std.os.windows.ULONG,
-    NumberOfThreadsHighWatermark: std.os.windows.ULONG,
-    CycleTime: std.os.windows.ULONGLONG,
-    CreateTime: std.os.windows.LARGE_INTEGER,
-    UserTime: std.os.windows.LARGE_INTEGER,
-    KernelTime: std.os.windows.LARGE_INTEGER,
-    ImageName: std.os.windows.UNICODE_STRING,
-    BasePriority: std.os.windows.KPRIORITY,
-    UniqueProcessId: std.os.windows.HANDLE,
-    InheritedFromUniqueProcessId: std.os.windows.HANDLE,
-    HandleCount: std.os.windows.ULONG,
-    SessionId: std.os.windows.ULONG,
-    UniqueProcessKey: std.os.windows.ULONG_PTR,
-    PeakVirtualSize: std.os.windows.SIZE_T,
-    VirtualSize: std.os.windows.SIZE_T,
-    PageFaultCount: std.os.windows.ULONG,
-    PeakWorkingSetSize: std.os.windows.SIZE_T,
-    WorkingSetSize: std.os.windows.SIZE_T,
-    QuotaPeakPagedPoolUsage: std.os.windows.SIZE_T,
-    QuotaPagedPoolUsage: std.os.windows.SIZE_T,
-    QuotaPeakNonPagedPoolUsage: std.os.windows.SIZE_T,
-    QuotaNonPagedPoolUsage: std.os.windows.SIZE_T,
-    PagefileUsage: std.os.windows.SIZE_T,
-    PeakPagefileUsage: std.os.windows.SIZE_T,
-    PrivatePageCount: std.os.windows.SIZE_T,
-    ReadOperationCount: std.os.windows.LARGE_INTEGER,
-    WriteOperationCount: std.os.windows.LARGE_INTEGER,
-    OtherOperationCount: std.os.windows.LARGE_INTEGER,
-    ReadTransferCount: std.os.windows.LARGE_INTEGER,
-    WriteTransferCount: std.os.windows.LARGE_INTEGER,
-    OtherTransferCount: std.os.windows.LARGE_INTEGER,
+    NextEntryOffset: win.ULONG,
+    NumberOfThreads: win.ULONG,
+    WorkingSetPrivateSize: win.ULONGLONG,
+    HardFaultCount: win.ULONG,
+    NumberOfThreadsHighWatermark: win.ULONG,
+    CycleTime: win.ULONGLONG,
+    CreateTime: win.LARGE_INTEGER,
+    UserTime: win.LARGE_INTEGER,
+    KernelTime: win.LARGE_INTEGER,
+    ImageName: win.UNICODE_STRING,
+    BasePriority: win.KPRIORITY,
+    UniqueProcessId: win.HANDLE,
+    InheritedFromUniqueProcessId: win.HANDLE,
+    HandleCount: win.ULONG,
+    SessionId: win.ULONG,
+    UniqueProcessKey: win.ULONG_PTR,
+    PeakVirtualSize: win.SIZE_T,
+    VirtualSize: win.SIZE_T,
+    PageFaultCount: win.ULONG,
+    PeakWorkingSetSize: win.SIZE_T,
+    WorkingSetSize: win.SIZE_T,
+    QuotaPeakPagedPoolUsage: win.SIZE_T,
+    QuotaPagedPoolUsage: win.SIZE_T,
+    QuotaPeakNonPagedPoolUsage: win.SIZE_T,
+    QuotaNonPagedPoolUsage: win.SIZE_T,
+    PagefileUsage: win.SIZE_T,
+    PeakPagefileUsage: win.SIZE_T,
+    PrivatePageCount: win.SIZE_T,
+    ReadOperationCount: win.LARGE_INTEGER,
+    WriteOperationCount: win.LARGE_INTEGER,
+    OtherOperationCount: win.LARGE_INTEGER,
+    ReadTransferCount: win.LARGE_INTEGER,
+    WriteTransferCount: win.LARGE_INTEGER,
+    OtherTransferCount: win.LARGE_INTEGER,
     Threads: [1]SYSTEM_THREAD_INFORMATION,
 };
 
 pub extern "ntdll" fn NtOpenProcess(
-    ProcessHandle: *std.os.windows.HANDLE,
-    DesiredAccess: std.os.windows.ACCESS_MASK,
-    ObjectAttributes: *const std.os.windows.OBJECT.ATTRIBUTES,
-    ClientId: ?*const std.os.windows.CLIENT_ID,
-) callconv(.winapi) std.os.windows.NTSTATUS;
+    ProcessHandle: *win.HANDLE,
+    DesiredAccess: win.ACCESS_MASK,
+    ObjectAttributes: *const win.OBJECT.ATTRIBUTES,
+    ClientId: ?*const win.CLIENT_ID,
+) callconv(.winapi) win.NTSTATUS;
 
 pub extern "ntdll" fn NtOpenDirectoryObject(
-    DirectoryHandle: *std.os.windows.HANDLE,
-    DesiredAccess: std.os.windows.ACCESS_MASK,
-    ObjectAttributes: *const std.os.windows.OBJECT.ATTRIBUTES,
-) callconv(.winapi) std.os.windows.NTSTATUS;
+    DirectoryHandle: *win.HANDLE,
+    DesiredAccess: win.ACCESS_MASK,
+    ObjectAttributes: *const win.OBJECT.ATTRIBUTES,
+) callconv(.winapi) win.NTSTATUS;
 
 pub extern "ntdll" fn NtOpenSection(
-    SectionHandle: *std.os.windows.HANDLE,
-    DesiredAccess: std.os.windows.ACCESS_MASK,
-    ObjectAttributes: *const std.os.windows.OBJECT.ATTRIBUTES,
-) callconv(.winapi) std.os.windows.NTSTATUS;
+    SectionHandle: *win.HANDLE,
+    DesiredAccess: win.ACCESS_MASK,
+    ObjectAttributes: *const win.OBJECT.ATTRIBUTES,
+) callconv(.winapi) win.NTSTATUS;
 
 pub extern "ntdll" fn NtQuerySection(
-    SectionHandle: std.os.windows.HANDLE,
+    SectionHandle: win.HANDLE,
     SectionInformationClass: SECTION_INFORMATION_CLASS,
     SectionInformation: *anyopaque,
-    SectionInformationLength: std.os.windows.SIZE_T,
-    ReturnLength: ?*std.os.windows.SIZE_T,
-) callconv(.winapi) std.os.windows.NTSTATUS;
+    SectionInformationLength: win.SIZE_T,
+    ReturnLength: ?*win.SIZE_T,
+) callconv(.winapi) win.NTSTATUS;
 
 pub extern "ntdll" fn NtAreMappedFilesTheSame(
-    File1MappedAsAnImage: std.os.windows.PVOID,
-    File2MappedAsFile: std.os.windows.PVOID,
-) callconv(.winapi) std.os.windows.NTSTATUS;
+    File1MappedAsAnImage: win.PVOID,
+    File2MappedAsFile: win.PVOID,
+) callconv(.winapi) win.NTSTATUS;
 
 pub const PS_APC_ROUTINE = fn (
-    ApcArgument1: ?std.os.windows.PVOID,
-    ApcArgument2: ?std.os.windows.PVOID,
-    ApcArgument3: ?std.os.windows.PVOID,
+    ApcArgument1: ?win.PVOID,
+    ApcArgument2: ?win.PVOID,
+    ApcArgument3: ?win.PVOID,
 ) callconv(.winapi) void;
 
 pub extern "ntdll" fn RtlQueueApcWow64Thread(
-    ThreadHandle: std.os.windows.HANDLE,
+    ThreadHandle: win.HANDLE,
     ApcRoutine: *const PS_APC_ROUTINE,
-    ApcArgument1: ?std.os.windows.PVOID,
-    ApcArgument2: ?std.os.windows.PVOID,
-    ApcArgument3: ?std.os.windows.PVOID,
-) callconv(.winapi) std.os.windows.NTSTATUS;
+    ApcArgument1: ?win.PVOID,
+    ApcArgument2: ?win.PVOID,
+    ApcArgument3: ?win.PVOID,
+) callconv(.winapi) win.NTSTATUS;
 
 pub extern "ntdll" fn NtTerminateThread(
-    ThreadHandle: ?std.os.windows.HANDLE,
-    ExitStatus: std.os.windows.NTSTATUS,
-) callconv(.winapi) std.os.windows.NTSTATUS;
+    ThreadHandle: ?win.HANDLE,
+    ExitStatus: win.NTSTATUS,
+) callconv(.winapi) win.NTSTATUS;
 
 const IMAGE_DOS_SIGNATURE = 0x5A4D;
 const IMAGE_NT_SIGNATURE = 0x00004550;
 const IMAGE_NT_OPTIONAL_HDR32_MAGIC = 0x10B;
 const IMAGE_NT_OPTIONAL_HDR64_MAGIC = 0x20B;
-const STATUS_DIRECTORY_NOT_SUPPORTED: std.os.windows.NTSTATUS = @fromBackingInt(@intCast(0xC000047C));
+const STATUS_DIRECTORY_NOT_SUPPORTED: win.NTSTATUS = @fromBackingInt(@intCast(0xC000047C));
 
 const ExportTable = struct {
     base: [*]const u8,
     directory: *const _IMAGE_EXPORT_DIRECTORY,
     range: _IMAGE_DATA_DIRECTORY,
-    function_rvas: [*]const std.os.windows.ULONG,
-    name_rvas: [*]const std.os.windows.ULONG,
-    name_ordinals: [*]const std.os.windows.USHORT,
+    function_rvas: [*]const win.ULONG,
+    name_rvas: [*]const win.ULONG,
+    name_ordinals: [*]const win.USHORT,
 };
 
 fn getExportTable(
     module_base: ?*const _IMAGE_DOS_HEADER,
     out: *ExportTable,
-) std.os.windows.NTSTATUS {
+) win.NTSTATUS {
     const dos_header = module_base orelse return .INVALID_PARAMETER;
     if (dos_header.e_magic != IMAGE_DOS_SIGNATURE) return .INVALID_IMAGE_FORMAT;
 
@@ -387,7 +388,7 @@ fn getExportTable(
     return .SUCCESS;
 }
 
-fn isForwarder(table: *const ExportTable, function_rva: std.os.windows.ULONG) bool {
+fn isForwarder(table: *const ExportTable, function_rva: win.ULONG) bool {
     return function_rva >= table.range.VirtualAddress and
         function_rva - table.range.VirtualAddress < table.range.Size;
 }
@@ -395,9 +396,9 @@ fn isForwarder(table: *const ExportTable, function_rva: std.os.windows.ULONG) bo
 pub fn GetExport(
     module_base: ?*const _IMAGE_DOS_HEADER,
     target_hash: u32,
-    out_address: *?std.os.windows.PVOID,
+    out_address: *?win.PVOID,
     forwarder_name: ?[]u8,
-) std.os.windows.NTSTATUS {
+) win.NTSTATUS {
     var table: ExportTable = undefined;
     switch (getExportTable(module_base, &table)) {
         .SUCCESS => {},
@@ -405,7 +406,7 @@ pub fn GetExport(
     }
 
     var name_index: usize = 0;
-    var function_rva: std.os.windows.ULONG = undefined;
+    var function_rva: win.ULONG = undefined;
 
     if (target_hash != 0) {
         while (name_index < table.directory.NumberOfNames) : (name_index += 1) {
@@ -434,16 +435,16 @@ pub fn GetExport(
 
 pub fn GetExportOrdinal(
     module_base: ?*const _IMAGE_DOS_HEADER,
-    ordinal: std.os.windows.USHORT,
-    out_address: *?std.os.windows.PVOID,
-) std.os.windows.NTSTATUS {
+    ordinal: win.USHORT,
+    out_address: *?win.PVOID,
+) win.NTSTATUS {
     var table: ExportTable = undefined;
     switch (getExportTable(module_base, &table)) {
         .SUCCESS => {},
         else => |status| return status,
     }
 
-    const ordinal_value: std.os.windows.ULONG = ordinal;
+    const ordinal_value: win.ULONG = ordinal;
     if (ordinal_value < table.directory.Base) return .NOT_FOUND;
     const index: usize = @intCast(ordinal_value - table.directory.Base);
     if (index >= table.directory.NumberOfFunctions) return .NOT_FOUND;
@@ -456,27 +457,27 @@ pub fn GetExportOrdinal(
 }
 
 pub fn GetKnownDll(
-    module_name: [:0]const std.os.windows.WCHAR,
+    module_name: [:0]const win.WCHAR,
     directory: KnownDlls,
     out_base: *?*const _IMAGE_DOS_HEADER,
-) std.os.windows.NTSTATUS {
+) win.NTSTATUS {
     out_base.* = null;
 
-    var section_handle: std.os.windows.HANDLE = undefined;
+    var section_handle: win.HANDLE = undefined;
     switch (openKnownDllSection(module_name, directory, &section_handle)) {
         .SUCCESS => {},
         else => |status| return status,
     }
-    defer switch (std.os.windows.ntdll.NtClose(section_handle)) {
+    defer switch (win.ntdll.NtClose(section_handle)) {
         .SUCCESS => {},
         else => {},
     };
 
-    var base_address: ?std.os.windows.PVOID = null;
-    var view_size: std.os.windows.SIZE_T = 0;
-    switch (std.os.windows.ntdll.NtMapViewOfSection(
+    var base_address: ?win.PVOID = null;
+    var view_size: win.SIZE_T = 0;
+    switch (win.ntdll.NtMapViewOfSection(
         section_handle,
-        std.os.windows.current_process,
+        win.current_process,
         @ptrCast(&base_address),
         null,
         0,
@@ -517,12 +518,12 @@ pub fn GetKnownDll(
     };
     const transfer = @intFromPtr(transfer_address);
     if (transfer < entry_point_rva) return .SUCCESS;
-    const candidate_base: std.os.windows.PVOID = @ptrFromInt(transfer - entry_point_rva);
+    const candidate_base: win.PVOID = @ptrFromInt(transfer - entry_point_rva);
     if (candidate_base == mapped_base) return .SUCCESS;
 
     switch (NtAreMappedFilesTheSame(candidate_base, mapped_base)) {
         .SUCCESS => {
-            switch (std.os.windows.ntdll.NtUnmapViewOfSection(std.os.windows.current_process, mapped_base)) {
+            switch (win.ntdll.NtUnmapViewOfSection(win.current_process, mapped_base)) {
                 .SUCCESS => {},
                 else => {},
             }
@@ -534,20 +535,20 @@ pub fn GetKnownDll(
 }
 
 fn openKnownDllSection(
-    module_name: [:0]const std.os.windows.WCHAR,
+    module_name: [:0]const win.WCHAR,
     directory: KnownDlls,
-    section_handle: *std.os.windows.HANDLE,
-) std.os.windows.NTSTATUS {
+    section_handle: *win.HANDLE,
+) win.NTSTATUS {
     var directory_name = switch (directory) {
-        .native => std.os.windows.UNICODE_STRING.initZ(std.unicode.utf8ToUtf16LeStringLiteral("\\KnownDlls")),
-        .wow64 => std.os.windows.UNICODE_STRING.initZ(std.unicode.utf8ToUtf16LeStringLiteral("\\KnownDlls32")),
+        .native => win.UNICODE_STRING.initZ(std.unicode.utf8ToUtf16LeStringLiteral("\\KnownDlls")),
+        .wow64 => win.UNICODE_STRING.initZ(std.unicode.utf8ToUtf16LeStringLiteral("\\KnownDlls32")),
     };
-    const directory_attributes: std.os.windows.OBJECT.ATTRIBUTES = .{
+    const directory_attributes: win.OBJECT.ATTRIBUTES = .{
         .ObjectName = &directory_name,
         .Attributes = .{ .CASE_INSENSITIVE = true },
     };
 
-    var directory_handle: std.os.windows.HANDLE = undefined;
+    var directory_handle: win.HANDLE = undefined;
     switch (NtOpenDirectoryObject(
         &directory_handle,
         .{ .SPECIFIC = .{ .DIRECTORY = .{
@@ -559,13 +560,13 @@ fn openKnownDllSection(
         .SUCCESS => {},
         else => |status| return status,
     }
-    defer switch (std.os.windows.ntdll.NtClose(directory_handle)) {
+    defer switch (win.ntdll.NtClose(directory_handle)) {
         .SUCCESS => {},
         else => {},
     };
 
-    var section_name = std.os.windows.UNICODE_STRING.initZ(module_name);
-    const section_attributes: std.os.windows.OBJECT.ATTRIBUTES = .{
+    var section_name = win.UNICODE_STRING.initZ(module_name);
+    const section_attributes: win.OBJECT.ATTRIBUTES = .{
         .RootDirectory = directory_handle,
         .ObjectName = &section_name,
         .Attributes = .{ .CASE_INSENSITIVE = true },
@@ -587,25 +588,25 @@ fn openKnownDllSection(
     return .SUCCESS;
 }
 
-const THREAD_ALL_ACCESS: std.os.windows.ACCESS_MASK = std.os.windows.ACCESS_MASK.Specific.Thread.ALL_ACCESS;
-const THREAD_STACK_SIZE: std.os.windows.THREAD.StackSize = @fromBackingInt(@intCast(0x10000));
-const THREAD_MAXIMUM_STACK_SIZE: std.os.windows.THREAD.StackSize = @fromBackingInt(@intCast(0x100000));
-const THREAD_WAIT_TIMEOUT: std.os.windows.LARGE_INTEGER = -300_000_000;
-const THREAD_TIMEOUT_EXIT_STATUS: std.os.windows.NTSTATUS = @fromBackingInt(@intCast(128));
+const THREAD_ALL_ACCESS: win.ACCESS_MASK = win.ACCESS_MASK.Specific.Thread.ALL_ACCESS;
+const THREAD_STACK_SIZE: win.THREAD.StackSize = @fromBackingInt(@intCast(0x10000));
+const THREAD_MAXIMUM_STACK_SIZE: win.THREAD.StackSize = @fromBackingInt(@intCast(0x100000));
+const THREAD_WAIT_TIMEOUT: win.LARGE_INTEGER = -300_000_000;
+const THREAD_TIMEOUT_EXIT_STATUS: win.NTSTATUS = @fromBackingInt(@intCast(128));
 const RTL_EXIT_USER_THREAD_HASH: u32 = std.hash.Fnv1a_32.hash("RtlExitUserThread");
-const PS_ATTRIBUTE_CLIENT_ID: std.os.windows.PS.ATTRIBUTE.Type = @fromBackingInt(@intCast(
-    std.os.windows.PS.ATTRIBUTE.Type.construct(.ClientId, true, false, false),
+const PS_ATTRIBUTE_CLIENT_ID: win.PS.ATTRIBUTE.Type = @fromBackingInt(@intCast(
+    win.PS.ATTRIBUTE.Type.construct(.ClientId, true, false, false),
 ));
 
 pub fn CreateApcThread(
-    process_handle: std.os.windows.HANDLE,
+    process_handle: win.HANDLE,
     is_wow64: bool,
     apc_routine: *const PS_APC_ROUTINE,
-    target_function: ?std.os.windows.PVOID,
-    system_argument1: ?std.os.windows.PVOID,
-    system_argument2: ?std.os.windows.PVOID,
-    out_status: *std.os.windows.NTSTATUS,
-) std.os.windows.NTSTATUS {
+    target_function: ?win.PVOID,
+    system_argument1: ?win.PVOID,
+    system_argument2: ?win.PVOID,
+    out_status: *win.NTSTATUS,
+) win.NTSTATUS {
     out_status.* = .SUCCESS;
 
     const known_dlls: KnownDlls = if (is_wow64) .wow64 else .native;
@@ -626,7 +627,7 @@ pub fn CreateApcThread(
         return .DLL_NOT_FOUND;
     };
 
-    var rtl_exit_user_thread: ?std.os.windows.PVOID = null;
+    var rtl_exit_user_thread: ?win.PVOID = null;
     switch (GetExport(module_base, RTL_EXIT_USER_THREAD_HASH, &rtl_exit_user_thread, null)) {
         .SUCCESS => {},
         else => |status| {
@@ -638,28 +639,28 @@ pub fn CreateApcThread(
         out_status.* = .PROCEDURE_NOT_FOUND;
         return .PROCEDURE_NOT_FOUND;
     };
-    const start_routine: *const std.os.windows.USER_THREAD_START_ROUTINE = @ptrCast(exit_routine_address);
+    const start_routine: *const win.USER_THREAD_START_ROUTINE = @ptrCast(exit_routine_address);
 
-    var client_id = std.os.windows.CLIENT_ID{
+    var client_id = win.CLIENT_ID{
         .UniqueProcess = null,
         .UniqueThread = null,
     };
-    var attribute_list: std.os.windows.PS.ATTRIBUTE.LIST = .{
-        .TotalLength = @sizeOf(std.os.windows.PS.ATTRIBUTE.LIST),
+    var attribute_list: win.PS.ATTRIBUTE.LIST = .{
+        .TotalLength = @sizeOf(win.PS.ATTRIBUTE.LIST),
         .Attributes = .{.{
             .Attribute = PS_ATTRIBUTE_CLIENT_ID,
-            .Size = @sizeOf(std.os.windows.CLIENT_ID),
+            .Size = @sizeOf(win.CLIENT_ID),
             .u = .{ .ValuePtr = @ptrCast(&client_id) },
             .ReturnLength = null,
         }},
     };
-    const object_attributes: std.os.windows.OBJECT.ATTRIBUTES = .{
+    const object_attributes: win.OBJECT.ATTRIBUTES = .{
         .ObjectName = null,
         .Attributes = .{ .CASE_INSENSITIVE = false },
     };
 
-    var thread_handle: std.os.windows.HANDLE = undefined;
-    const create_status = std.os.windows.ntdll.NtCreateThreadEx(
+    var thread_handle: win.HANDLE = undefined;
+    const create_status = win.ntdll.NtCreateThreadEx(
         &thread_handle,
         THREAD_ALL_ACCESS,
         &object_attributes,
@@ -681,7 +682,7 @@ pub fn CreateApcThread(
         .SUCCESS => {},
         else => |status| return status,
     }
-    defer switch (std.os.windows.ntdll.NtClose(thread_handle)) {
+    defer switch (win.ntdll.NtClose(thread_handle)) {
         .SUCCESS => {},
         else => {},
     };
@@ -692,7 +693,7 @@ pub fn CreateApcThread(
         target_function,
         system_argument1,
         system_argument2,
-    ) else std.os.windows.ntdll.NtQueueApcThread(
+    ) else win.ntdll.NtQueueApcThread(
         thread_handle,
         @ptrCast(apc_routine),
         target_function,
@@ -708,7 +709,7 @@ pub fn CreateApcThread(
         },
     }
 
-    switch (std.os.windows.ntdll.NtResumeThread(thread_handle, null)) {
+    switch (win.ntdll.NtResumeThread(thread_handle, null)) {
         .SUCCESS => {},
         else => |status| {
             out_status.* = status;
@@ -717,8 +718,8 @@ pub fn CreateApcThread(
         },
     }
 
-    const timeout: std.os.windows.LARGE_INTEGER = THREAD_WAIT_TIMEOUT;
-    switch (std.os.windows.ntdll.NtWaitForSingleObject(thread_handle, .FALSE, &timeout)) {
+    const timeout: win.LARGE_INTEGER = THREAD_WAIT_TIMEOUT;
+    switch (win.ntdll.NtWaitForSingleObject(thread_handle, .FALSE, &timeout)) {
         .SUCCESS => {
             out_status.* = .SUCCESS;
             return .SUCCESS;
