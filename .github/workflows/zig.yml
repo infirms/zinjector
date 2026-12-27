@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: 'Release tag (v1.2.3), default branch only'
+        description: 'Release tag (v0.1 or v1.2.3), default branch only'
         type: string
         required: true
 
@@ -34,8 +34,8 @@ jobs:
             exit 1
           fi
           number='(0|[1-9][0-9]*)'
-          if [[ ! "$TAG" =~ ^v${number}\.${number}\.${number}$ ]]; then
-            echo '::error::Expected a version like v1.2.3.'
+          if [[ ! "$TAG" =~ ^v${number}\.${number}(\.${number})?$ ]]; then
+            echo '::error::Expected a version like v0.1 or v1.2.3.'
             exit 1
           fi
 
