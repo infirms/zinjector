@@ -4,9 +4,10 @@
 ![Windows](https://img.shields.io/badge/Windows-0078D4?style=for-the-badge)
 ![Wine](https://img.shields.io/badge/Wine-800000?style=for-the-badge&logo=wine&logoColor=white)
 
-**zinjector** is a DLL injector written in Zig for Windows and Wine,
-utilizing shared memory and Asynchronous Procedure Calls (APCs),
-with support for both native x64 and wow64 environments.
+**zinjector** is a DLL injector written in Zig for Windows and Wine.
+It utilizes shared memory and Asynchronous Procedure Calls (APCs) and
+ultimately relies on `LoadLibraryW` for DLL loading, with support for
+both native x64 and WoW64 environments.
 ## Usage
 
 ```text
